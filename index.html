@@ -569,7 +569,15 @@
                       <label for="jumlah" class="form-label fw-semibold small mb-1">Jumlah Cup *</label>
                       <input type="number" class="form-control" id="jumlah" name="jumlah" min="1" max="20" value="1" required />
                     </div>
-                    <div class="col-12">
+                    <div class="col-md-6">
+                      <label for="metodePengambilan" class="form-label fw-semibold small mb-1">Metode Pengambilan *</label>
+                      <select class="form-select" id="metodePengambilan" name="metode_pengambilan" required>
+                        <option value="">-- Pilih Metode --</option>
+                        <option value="Ambil di Tempat">Ambil di Tempat</option>
+                        <option value="Diantar">Diantar</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
                       <label for="catatan" class="form-label fw-semibold small mb-1">Catatan / Alamat Pengantaran *</label>
                       <textarea class="form-control" id="catatan" name="catatan" rows="2" placeholder="Contoh: Less sugar, ambil jam 16.00 / Alamat kirim..." required></textarea>
                     </div>
