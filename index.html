@@ -717,8 +717,10 @@
       <i class="fab fa-whatsapp"></i>
     </a>
 
-    <!-- Script Ganti Halaman / "Ganti Kertas" -->
+    <!-- Script Ganti Halaman & Kirim Form ke Google Sheets -->
     <script>
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyyzQfVGl7oQDvfA45yIGQDhjpC_ijful-cCRRqIzRn-sWFEJLena9OOd4r4G4jIN9n/exec";
+
       function showPage(pageId, navEl) {
         document.querySelectorAll(".page-view").forEach(function (page) {
           page.classList.remove("active-page");
@@ -729,6 +731,68 @@
           link.classList.remove("active");
         });
         if (navEl) navEl.classList.add("active");
+      }
+
+      // Kirim Pemesanan Online
+      const orderForm = document.getElementById("orderForm");
+      if (orderForm) {
+        orderForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const btn = document.getElementById("btnSubmit");
+          const status = document.getElementById("statusPesan");
+          const formData = new FormData(orderForm);
+          formData.append("jenis_form", "online");
+
+          btn.disabled = true;
+          btn.innerHTML = "Mengirim...";
+          status.textContent = "";
+
+          fetch(SCRIPT_URL, { method: "POST", body: formData })
+            .then(function () {
+              status.className = "mt-2 text-center fw-semibold small text-success";
+              status.textContent = "Pesanan online berhasil dikirim!";
+              orderForm.reset();
+            })
+            .catch(function () {
+              status.className = "mt-2 text-center fw-semibold small text-danger";
+              status.textContent = "Gagal mengirim pesanan. Silakan coba lagi.";
+            })
+            .finally(function () {
+              btn.disabled = false;
+              btn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Kirim Pesanan';
+            });
+        });
+      }
+
+      // Kirim Pemesanan Acara
+      const formAcara = document.getElementById("formAcara");
+      if (formAcara) {
+        formAcara.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const btn = document.getElementById("btnSubmitAcara");
+          const status = document.getElementById("statusAcara");
+          const formData = new FormData(formAcara);
+          formData.append("jenis_form", "acara");
+
+          btn.disabled = true;
+          btn.innerHTML = "Mengirim...";
+          status.textContent = "";
+
+          fetch(SCRIPT_URL, { method: "POST", body: formData })
+            .then(function () {
+              status.className = "mt-2 text-center fw-semibold small text-success";
+              status.textContent = "Pemesanan acara berhasil dikirim!";
+              formAcara.reset();
+            })
+            .catch(function () {
+              status.className = "mt-2 text-center fw-semibold small text-danger";
+              status.textContent = "Gagal mengirim pemesanan acara. Silakan coba lagi.";
+            })
+            .finally(function () {
+              btn.disabled = false;
+              btn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Kirim Pemesanan Acara';
+            });
+        });
       }
     </script>
 
