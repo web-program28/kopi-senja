@@ -731,7 +731,7 @@
     <script src="js/scripts.js"></script>
 
     <script>
-      // URL Web App Versi 4 (Sudah ada kolom metode_pengambilan)
+      // URL Web App Versi 4
       const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby-Ye_0MUk4eYOmAIR248ilEQ9SOl3QtWDYtelc47OfPDx-XvNU5wcwMP38uoMiMRxb/exec";
 
       // Fungsi Pindah Halaman (Single Page)
@@ -766,13 +766,14 @@
 
         fetch(SCRIPT_URL, {
           method: "POST",
+          mode: "no-cors",
           body: formData,
         })
-          .then((response) => {
+          .then(() => {
             statusPesan.innerHTML = '<span class="text-success">Pesanan online berhasil dikirim!</span>';
             orderForm.reset();
           })
-          .catch((error) => {
+          .catch(() => {
             statusPesan.innerHTML = '<span class="text-danger">Gagal mengirim pesanan. Silakan coba lagi.</span>';
           })
           .finally(() => {
@@ -797,13 +798,14 @@
 
         fetch(SCRIPT_URL, {
           method: "POST",
+          mode: "no-cors",
           body: formData,
         })
-          .then((response) => {
+          .then(() => {
             statusAcara.innerHTML = '<span class="text-success">Pemesanan acara berhasil dikirim!</span>';
             formAcara.reset();
           })
-          .catch((error) => {
+          .catch(() => {
             statusAcara.innerHTML = '<span class="text-danger">Gagal mengirim pemesanan acara. Silakan coba lagi.</span>';
           })
           .finally(() => {
